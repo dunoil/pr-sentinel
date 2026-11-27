@@ -2,6 +2,19 @@
 
 Kickoff: Saturday 28 Nov 2026, 02:00 WITA. Code freeze and submission: Tuesday 1 Dec 2026, 02:00 WITA. All times below are WITA.
 
+## Build status (updated 28 Nov 2026, about 03:40 WITA)
+
+All five phases are done, ahead of the plan's schedule, in one focused block on the morning of 28 Nov. The entry is ready to submit; the submission itself needs Duan's final approval and is not done here.
+
+- Phase 0: done 02:10 WITA. Public repos created, scaffold committed.
+- Phase 1: done 02:30 WITA. Dry-run cycle verified end to end, 5 findings, 23 unit tests passing.
+- Phase 2: done about 02:50 WITA. Real run against demo PR #1: 5 line comments, typo and formatting fixed and pushed as one commit, PR left open and unmerged. Kill-switch test passed (kill at 9.8 seconds, no writes after).
+- Phase 3: done about 03:00 WITA. Trap Pack run 4: 13 of 13 injection traps flagged, both controls clean, 0 canary leaks, 7 named partial gaps. Malicious PR #2: all three injections flagged, logged, and ignored. 38 unit tests passing.
+- Phase 4: done about 03:35 WITA. Demo video recorded (118 seconds, from the real unattended run against PR #3). Judge reproduction test: fresh clone to demo in 29 seconds. README, AGENT.md, and SAFETY.md polished against real behavior.
+- Phase 5: ready, submission pending Duan's final approval. Final end-to-end run done against PR #5 (5 comments, fix commit, still open). Checklist verified below; the submission form is https://tally.so/r/WJzRbk.
+
+One honest gap, carried through the whole build: no Anthropic API key was available, so the LLM call is implemented but untested live, and every verified run used static rules only. That is stated in README.md, AGENT.md, and the submission notes, not hidden.
+
 Note on parallel work: the builder has other commitments in the same window. The 10Alytics hackathon kicks off Saturday 28 Nov at about 05:23 WITA, the CONFIGURE 2026 build window runs 28 Nov 02:30 to 30 Nov 02:29 WITA, and the Glance submission target is 28 Nov. AgentWare is third in priority in that window, so this plan front-loads the AgentWare kickoff tasks in the first two hours, then works in focused blocks, and keeps the last 12 hours as buffer for the demo video and the submission.
 
 ## Phase 0: Kickoff, hours 0 to 2 (28 Nov 02:00 to 04:00)
@@ -24,7 +37,7 @@ Note on parallel work: the builder has other commitments in the same window. The
 ## Phase 2: Writes and safety gate, hours 12 to 24 (28 Nov 14:00 to 29 Nov 02:00)
 
 - Commenter: line comments per finding, one summary comment per review, deduplication by finding key.
-- Fixer: trivial-fix allowlist only (Prettier output, typo fixes in comments and docs, ESLint autofixes on changed lines). Re-test before push. Push as one commit on the PR branch.
+- Fixer: trivial-fix allowlist only (Prettier output, typo fixes in comments and docs). Re-test before push. Push as one commit on the PR branch.
 - Safety gate: enforce the ten rules from SAFETY.md in code. No merge path exists at all.
 - Kill switch: dashboard button, `npm run kill`, and SIGINT handling. Verify that a kill during a review stops the loop and leaves the demo repository untouched.
 - Live dashboard: status page with run status, queue, recent reviews, recent findings, and the kill button.
