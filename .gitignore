@@ -1,0 +1,7 @@
+.env
+node_modules/
+.work/
+state.json
+.kill-switch
+traces/audit-*.jsonl
+!traces/.gitkeep

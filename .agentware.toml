@@ -1,0 +1,3 @@
+name = "pr-sentinel"
+track = "Developer Workflow"
+pitch = "PR Sentinel: an autonomous PR review agent that runs your tests, flags risky changes, and pushes only trivial safe fixes, never merging, and never following instructions hidden in PR text."
