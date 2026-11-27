@@ -85,7 +85,8 @@ function summaryBody({ pr, findings, testResult, fixes, llmUsed, fallbackReason,
   if (findings.length) {
     lines.push('### Findings');
     for (const f of findings) {
-      lines.push(`- **${f.severity}** ${f.file}:${f.line} ${f.reason}`);
+      const where = Number.isInteger(f.line) && f.line > 0 ? `${f.file}:${f.line}` : f.file;
+      lines.push(`- **${f.severity}** ${where} ${f.reason}`);
     }
     lines.push('');
   } else {

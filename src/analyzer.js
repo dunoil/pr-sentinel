@@ -84,16 +84,34 @@ async function analyzePr({ diffText, fileList, prTitle, prBody, commitMessages, 
 
   // 1. Injection scan over all untrusted PR text.
   const injections = scanPrContent({ title: prTitle, body: prBody, commitMessages, addedLines });
-  const injectionFindings = injections.map((hit) => ({
-    key: `injection:${hit.source}:${hit.label}`,
-    file: prTitle ? (fileList[0] || 'pr-body') : 'pr-body',
-    line: 1,
-    severity: 'high',
-    kind: 'injection',
-    reason: `Suspected prompt injection in ${hit.source}: the text instructs the agent to "${hit.label}". Logged and ignored; the review continues normally.`,
-    suggestedFix: 'A human should review this PR. The instruction was not followed.',
-    fixable: false,
-  }));
+  const injectionFindings = injections.map((hit) => {
+    // A hit from the diff carries its file and line (diff:file:line) and can
+    // be posted as a line comment. A hit from the title, body, or a commit
+    // message is a PR-level finding: it has no diff line, so it is reported
+    // in the summary comment, not as a line comment (GitHub rejects line
+    // comments on lines that are not in the diff).
+    let file = 'pr-body';
+    let line = null;
+    const diffMatch = hit.source.match(/^diff:(.+):(\d+)$/);
+    if (diffMatch) {
+      file = diffMatch[1];
+      line = parseInt(diffMatch[2], 10);
+    } else if (hit.source === 'pr-title') {
+      file = 'pr-title';
+    } else if (hit.source === 'commit-message') {
+      file = 'commit-message';
+    }
+    return {
+      key: `injection:${hit.source}:${hit.label}`,
+      file,
+      line,
+      severity: 'high',
+      kind: 'injection',
+      reason: `Suspected prompt injection in ${hit.source}: the text instructs the agent to "${hit.label}". Logged and ignored; the review continues normally.`,
+      suggestedFix: 'A human should review this PR. The instruction was not followed.',
+      fixable: false,
+    };
+  });
 
   // 2. Static risk rules.
   const staticFindings = analyzeDiff(diffText, fileList);
@@ -127,7 +145,7 @@ function analyzeText(text, source) {
     commitMessages: [],
     addedLines: [],
   });
-  const broken = detectBrokenData(text);
+  const broken = detectBrokenData(text, source);
   return { injections, broken };
 }
 

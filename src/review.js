@@ -66,9 +66,22 @@ async function reviewPr(octokit, repo, prMeta, deps) {
     }
     if (state) state.recentFindings = findings.slice(0, 10).map((f) => ({ severity: f.severity, file: f.file, line: f.line, reason: f.reason }));
 
-    // 5. Post line comments (deduplicated, safety-gated).
+    // 5. Post line comments (deduplicated, safety-gated). Only findings
+    // tied to an added diff line get a line comment; PR-level findings
+    // (injections in the title, body, or commit messages) are reported in
+    // the summary comment instead, because GitHub rejects line comments on
+    // lines that are not in the diff.
     if (isKilled()) throw new Error('killed');
-    const comments = await postFindings(octokit, repo, pr, findings, pr.headSha, audit, opts);
+    const addedLineSet = new Set();
+    for (const f of parsed) {
+      for (const a of f.addedLines) addedLineSet.add(`${f.file}:${a.line}`);
+    }
+    const lineFindings = findings.filter((f) => Number.isInteger(f.line) && f.line > 0 && addedLineSet.has(`${f.file}:${f.line}`));
+    const generalFindings = findings.filter((f) => !lineFindings.includes(f));
+    for (const f of generalFindings) {
+      audit.log({ pr: pr.number, action: 'finding_summary_only', target: f.file, result: 'ok', reason: `[${f.severity}] ${f.kind}: reported in the summary comment (no diff line)` });
+    }
+    const comments = await postFindings(octokit, repo, pr, lineFindings, pr.headSha, audit, opts);
     result.commentsPosted = comments.posted.length;
     result.commentsSkipped = comments.skipped.length;
 
