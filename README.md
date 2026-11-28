@@ -61,7 +61,7 @@ The demo repository `dunoil/pr-sentinel-demo` was created at kickoff, inside the
 - Seeded pull requests with two deliberate changes: a risky change (a dependency version bump with no test coverage and a change to an authentication helper) and a trivial fix (a typo in a comment and a formatting error).
 - The expected outcome, written in the demo repository README: the agent flags the risky change with a line comment, fixes the typo and the formatting, pushes that fix as a commit, and never merges anything.
 
-The demo video shows exactly one full unattended run of `npm run demo` against seeded PR #3, from trigger to result, with no human touching the keyboard or mouse during the run. The run took 27 seconds, posted 5 comments, and pushed 2 fixes in one commit. The video is 118 seconds, silent with on-screen text, and lives in this repo at `docs/pr-sentinel-demo.mp4`. The full run transcript and audit trail are in `traces/`.
+The demo video shows exactly one full unattended run of `npm run demo` against seeded PR #6 (https://github.com/dunoil/pr-sentinel-demo/pull/6), from trigger to result, with no human touching the keyboard or mouse during the run. The run took 36 seconds, posted 5 comments, and pushed 2 fixes in one commit. The video is 116 seconds, a live screen recording of the run (terminal and dashboard side by side, then the GitHub PR page and the audit trail), with a voiceover, an original music bed, and captions. It lives in this repo at `docs/pr-sentinel-demo.mp4`. The full run transcript and audit trail are in `traces/`.
 
 ## Honest limits
 
@@ -90,8 +90,8 @@ The honest rule for this project: passing every trap is not claimed unless the r
 - `.agentware.toml`: track declaration and one-line pitch.
 - `.env.example`: every key needed, placeholders only.
 - `src/`: all code written during the hackathon window.
-- `traces/`: the demo run audit log, committed as the receipt (`traces/audit-demo-1795804096393.jsonl`, 21 events).
-- `docs/pr-sentinel-demo.mp4`: the demo video, 118 seconds.
+- `traces/`: the demo run audit log, committed as the receipt (`traces/audit-demo-1795825254916.jsonl`, 21 events).
+- `docs/pr-sentinel-demo.mp4`: the demo video, 116 seconds.
 - `tests/`: test suite plus Trap Pack results.
 - `LICENSE`: MIT.
 

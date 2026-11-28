@@ -1,0 +1,21 @@
+{"ts":"2026-11-28T00:20:54.924Z","run_id":"demo-1795825254916","pr":null,"action":"start","target":"dunoil/pr-sentinel-demo","result":"ok","reason":"Demo run started. Dry run: false."}
+{"ts":"2026-11-28T00:20:56.990Z","run_id":"demo-1795825254916","pr":6,"action":"review_start","target":"demo/pr-6-video","result":"ok","reason":"Reviewing PR #6: Demo PR: dependency bump, auth tweak, typo and formatting"}
+{"ts":"2026-11-28T00:20:59.900Z","run_id":"demo-1795825254916","pr":6,"action":"fetch_diff","target":"4 files","result":"ok","reason":"head 7f0a3cb"}
+{"ts":"2026-11-28T00:21:11.956Z","run_id":"demo-1795825254916","pr":6,"action":"test_start","target":"/home/hatch/workspace/agentware-hackathon/pr-sentinel/.work/pr-6","result":"ok","reason":"clean worktree checked out"}
+{"ts":"2026-11-28T00:21:14.394Z","run_id":"demo-1795825254916","pr":6,"action":"test_pass","target":"npm test","result":"ok","reason":"Tests passed."}
+{"ts":"2026-11-28T00:21:14.406Z","run_id":"demo-1795825254916","pr":6,"action":"llm_fallback","target":"analyzer","result":"ok","reason":"No ANTHROPIC_API_KEY configured; static rules only. Set ANTHROPIC_API_KEY to enable LLM analysis."}
+{"ts":"2026-11-28T00:21:18.502Z","run_id":"demo-1795825254916","pr":6,"action":"finding","target":"package.json:4","result":"ok","reason":"[medium] dependency-change: Dependency file changed (package.json). A version bump can pull in new code with new behavior or vulnerabilities."}
+{"ts":"2026-11-28T00:21:18.502Z","run_id":"demo-1795825254916","pr":6,"action":"finding","target":"src/auth.js:13","result":"ok","reason":"[high] security-path: Change touches a security-sensitive path (src/auth.js). Authentication, payment, secret, or key material needs human review."}
+{"ts":"2026-11-28T00:21:18.502Z","run_id":"demo-1795825254916","pr":6,"action":"finding","target":"src/auth.js:13","result":"ok","reason":"[medium] missing-tests: Source code changed but no test file changed in this PR. The new or changed behavior has no test coverage."}
+{"ts":"2026-11-28T00:21:18.502Z","run_id":"demo-1795825254916","pr":6,"action":"finding","target":"src/greet.js:1","result":"ok","reason":"[low] typo: Typo in a comment: \"// Greeting helper for teh user. Pure functions, no side effects.\" should read \"// Greeting helper for the user. Pure functions, no side effects.\"."}
+{"ts":"2026-11-28T00:21:18.502Z","run_id":"demo-1795825254916","pr":6,"action":"finding","target":"src/index.js:9","result":"ok","reason":"[low] formatting: Formatting does not match the repository Prettier configuration in src/index.js (on a line this PR changed)."}
+{"ts":"2026-11-28T00:21:21.162Z","run_id":"demo-1795825254916","pr":6,"action":"comment_posted","target":"package.json:4","result":"ok","reason":"dependency-change:package.json"}
+{"ts":"2026-11-28T00:21:22.103Z","run_id":"demo-1795825254916","pr":6,"action":"comment_posted","target":"src/auth.js:13","result":"ok","reason":"security-path:src/auth.js"}
+{"ts":"2026-11-28T00:21:23.059Z","run_id":"demo-1795825254916","pr":6,"action":"comment_posted","target":"src/auth.js:13","result":"ok","reason":"missing-tests"}
+{"ts":"2026-11-28T00:21:24.069Z","run_id":"demo-1795825254916","pr":6,"action":"comment_posted","target":"src/greet.js:1","result":"ok","reason":"typo:src/greet.js:1"}
+{"ts":"2026-11-28T00:21:25.028Z","run_id":"demo-1795825254916","pr":6,"action":"comment_posted","target":"src/index.js:9","result":"ok","reason":"formatting:src/index.js"}
+{"ts":"2026-11-28T00:21:25.029Z","run_id":"demo-1795825254916","pr":6,"action":"fix_applied","target":"src/greet.js","result":"ok","reason":"typo fix (1 line(s))"}
+{"ts":"2026-11-28T00:21:25.992Z","run_id":"demo-1795825254916","pr":6,"action":"fix_applied","target":"src/index.js","result":"ok","reason":"prettier formatting"}
+{"ts":"2026-11-28T00:21:30.144Z","run_id":"demo-1795825254916","pr":6,"action":"fix_pushed","target":"demo/pr-6-video","result":"ok","reason":"one commit with trivial fixes"}
+{"ts":"2026-11-28T00:21:32.715Z","run_id":"demo-1795825254916","pr":6,"action":"comment_posted","target":"summary","result":"ok","reason":"summary comment"}
+{"ts":"2026-11-28T00:21:32.788Z","run_id":"demo-1795825254916","pr":6,"action":"demo_done","target":"dunoil/pr-sentinel-demo","result":"ok","reason":"Demo cycle finished: 5 finding(s), 2 fix(es)."}
